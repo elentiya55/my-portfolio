@@ -164,6 +164,8 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 alt={selected.title}
                 className="gallery-modal-img"
                 style={{ visibility: zoom ? 'hidden' : undefined }}
+                role="button"
+                aria-label="Expand image"
                 onClick={openZoom}
               />
             </div>
@@ -192,8 +194,6 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
           className={`gallery-zoom${!zoom ? ' gallery-zoom--idle' : zoom.open ? '' : ' gallery-zoom--closing'}`}
           onClick={closeZoom}
           aria-hidden={!zoom}
-          role="button"
-          aria-label="Close enlarged image"
         >
           <Image
             ref={zoomImgRef}
