@@ -5,7 +5,6 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import Nav from "@/components/Nav";
 import CustomCursor from "@/components/CustomCursor";
-import Footer from "@/components/Footer";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -36,7 +35,6 @@ export default function RootLayout({
           <CustomCursor />
           <Nav />
           {children}
-          <Footer />
         </ThemeProvider>
       </body>
     </html>

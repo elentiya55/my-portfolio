@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Fragment } from 'react';
+import Image from 'next/image';
 
 const FOLDERS = [
   {
@@ -64,8 +65,11 @@ export default function CaseStudyFolders({ isWhimsy }: { isWhimsy: boolean }) {
                   </div>
                 </div>
                 <div className={`folder-img${!isWhimsy ? ' folder-img--bw' : ''}`}>
-                  <img
+                  <Image
                     src={folder.image}
+                    width={1600}
+                    height={1060}
+                    sizes="(max-width: 768px) 100vw, 432px"
                     alt={folder.title}
                     className="folder-img-actual"
                     draggable={false}

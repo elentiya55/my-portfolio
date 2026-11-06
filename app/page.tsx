@@ -9,6 +9,7 @@ import AboutSection from '@/components/AboutSection';
 import Link from 'next/link';
 import SplashFade from '@/components/SplashFade';
 import LoadScreen from '@/components/LoadScreen';
+import Image from 'next/image';
 
 export default function Home() {
   const { theme } = useTheme();
@@ -54,17 +55,17 @@ export default function Home() {
       <section className="clock-section">
         {isWhimsy ? (
           <div className="art-scattered">
-            <img src="/art-manta-ray.png" alt="Manta Ray artwork" className="art-piece art-piece-1" draggable={false} />
-            <img src="/art-mantis.jpg" alt="Mantis artwork" className="art-piece art-piece-2" draggable={false} />
-            <img src="/art-elysian.jpg" alt="Elysian artwork" className="art-piece art-piece-3" draggable={false} />
-            <img src="/gallery/ruby.jpg" alt="Ruby artwork" className="art-piece art-piece-4" draggable={false} />
+            <Image src="/art-manta-ray.png" width={1379} height={726} sizes="300px" alt="Manta Ray artwork" className="art-piece art-piece-1" draggable={false} />
+            <Image src="/art-mantis.jpg" width={2160} height={1536} sizes="300px" alt="Mantis artwork" className="art-piece art-piece-2" draggable={false} />
+            <Image src="/art-elysian.jpg" width={2921} height={3955} sizes="300px" alt="Elysian artwork" className="art-piece art-piece-3" draggable={false} />
+            <Image src="/gallery/ruby.jpg" width={2048} height={2048} sizes="300px" alt="Ruby artwork" className="art-piece art-piece-4" draggable={false} />
           </div>
         ) : (
           <div className="art-grid">
-            <img src="/art-manta-ray.png" alt="Manta Ray artwork" className="art-grid-piece art-grid-manta-ray" draggable={false} />
-            <img src="/art-mantis.jpg" alt="Mantis artwork" className="art-grid-piece art-grid-mantis" draggable={false} />
-            <img src="/art-elysian.jpg" alt="Elysian artwork" className="art-grid-piece art-grid-elysian" draggable={false} />
-            <img src="/gallery/ruby.jpg" alt="Ruby artwork" className="art-grid-piece art-grid-wildflower" draggable={false} />
+            <Image src="/art-manta-ray.png" width={1379} height={726} sizes="(max-width: 768px) 100vw, 40vw" alt="Manta Ray artwork" className="art-grid-piece art-grid-manta-ray" draggable={false} />
+            <Image src="/art-mantis.jpg" width={2160} height={1536} sizes="(max-width: 768px) 100vw, 40vw" alt="Mantis artwork" className="art-grid-piece art-grid-mantis" draggable={false} />
+            <Image src="/art-elysian.jpg" width={2921} height={3955} sizes="(max-width: 768px) 100vw, 40vw" alt="Elysian artwork" className="art-grid-piece art-grid-elysian" draggable={false} />
+            <Image src="/gallery/ruby.jpg" width={2048} height={2048} sizes="(max-width: 768px) 100vw, 40vw" alt="Ruby artwork" className="art-grid-piece art-grid-wildflower" draggable={false} />
           </div>
         )}
 

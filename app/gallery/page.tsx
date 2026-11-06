@@ -9,6 +9,8 @@ export type GalleryItem = {
   size: string;
   description: string;
   image: string;
+  width: number;
+  height: number;
   column: 1 | 2 | 3;
 };
 

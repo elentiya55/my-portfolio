@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import StickyBackArrow from '@/components/StickyBackArrow';
 
@@ -13,8 +14,12 @@ export default function Project2Page() {
         <h1 className="cs-title">SCADride</h1>
 
         {/* Hero image */}
-        <img
+        <Image
           src="/case-studies/project-2/1.png"
+          width={2020}
+          height={1012}
+          sizes="(max-width: 1100px) 100vw, 1100px"
+          loading="eager"
           alt="SCADride hero"
           className="cs-hero-img"
         />
@@ -39,8 +44,11 @@ export default function Project2Page() {
 
         {/* Problem statement */}
         <div className="cs-two-col">
-          <img
+          <Image
             src="/case-studies/project-2/2.png"
+            width={764}
+            height={458}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="SCAD campus navigation"
             className="cs-col-img"
           />
@@ -79,8 +87,11 @@ export default function Project2Page() {
               </li>
             </ol>
           </div>
-          <img
+          <Image
             src="/case-studies/project-2/3.png"
+            width={870}
+            height={576}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="How might we research"
             className="cs-col-img"
           />
@@ -107,8 +118,11 @@ export default function Project2Page() {
 
         {/* Research */}
         <div className="cs-two-col">
-          <img
+          <Image
             src="/case-studies/project-2/4.png"
+            width={882}
+            height={1136}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="Student survey research"
             className="cs-col-img"
           />
@@ -121,8 +135,11 @@ export default function Project2Page() {
         </div>
 
         {/* Full-width research image */}
-        <img
+        <Image
           src="/case-studies/project-2/5.png"
+          width={2520}
+          height={1220}
+          sizes="(max-width: 1100px) 100vw, 1100px"
           alt="Research findings"
           className="cs-full-img cs-full-img--gap"
         />
@@ -149,8 +166,11 @@ export default function Project2Page() {
         <hr className="cs-divider" />
 
         {/* Final design image */}
-        <img
+        <Image
           src="/case-studies/project-2/6.png"
+          width={2078}
+          height={1076}
+          sizes="(max-width: 1100px) 100vw, 1100px"
           alt="SCADride final design screens"
           className="cs-full-img"
         />

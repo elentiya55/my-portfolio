@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef, useEffect } from 'react';
+import Image from 'next/image';
 
 const PHOTOS = [1, 2, 3, 4, 5];
 
@@ -57,8 +58,12 @@ export default function PhotoShuffle({ onPhotoChange }: Props) {
               key={n}
               className={`photo-shuffle-slide${i === current ? ' photo-shuffle-slide--active' : ''}`}
             >
-              <img
+              <Image
                 src={`/about/${n}.jpg`}
+                width={3024}
+                height={4032}
+                sizes="(max-width: 768px) 100vw, 500px"
+                loading={i === 0 ? 'eager' : 'lazy'}
                 alt={`Photo ${n}`}
                 className="photo-shuffle-img"
                 draggable={false}

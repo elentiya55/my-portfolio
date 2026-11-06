@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import StickyBackArrow from '@/components/StickyBackArrow';
 
@@ -13,8 +14,12 @@ export default function Project3Page() {
         <h1 className="cs-title">Daily Garden: Savannah</h1>
 
         {/* Hero image */}
-        <img
+        <Image
           src="/case-studies/project-3/1.png"
+          width={1732}
+          height={1150}
+          sizes="(max-width: 1100px) 100vw, 1100px"
+          loading="eager"
           alt="Daily Garden: Savannah"
           className="cs-hero-img"
         />

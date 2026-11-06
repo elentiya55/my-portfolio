@@ -2,6 +2,7 @@
 
 import { useTheme } from '@/components/ThemeProvider';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const PROJECTS = [
   {
@@ -52,8 +53,11 @@ export default function WorkPage() {
                   style={isWhimsy ? { transform: `rotate(${project.tilts[i]}deg)` } : undefined}
                 >
                   {src && (
-                    <img
+                    <Image
                       src={src}
+                      width={1600}
+                      height={1060}
+                      sizes="(max-width: 768px) 100vw, 400px"
                       alt={`${project.title} screenshot ${i + 1}`}
                       className="work-img"
                       style={project.imageZooms?.[i] && project.imageZooms[i] !== 1

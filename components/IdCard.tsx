@@ -1,13 +1,18 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function IdCard() {
   return (
     <div className="id-card-wrapper">
       <div className="id-card-clip" />
       <div className="id-card">
         <div className="id-card-photo-frame">
-          <img
+          <Image
             src="/headshot.jpg"
+            width={4638}
+            height={6494}
+            sizes="400px"
             alt="Evelyn Swanson"
             className="id-card-photo"
           />

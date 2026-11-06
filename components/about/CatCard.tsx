@@ -1,27 +1,25 @@
 'use client';
 
-import Image from 'next/image';
+import { useState } from 'react';
+import StillToGif, { useGif } from '@/components/StillToGif';
 
 export default function CatCard() {
+  const gif = useGif('/cat2.gif');
+  const [hovered, setHovered] = useState(false);
+
   return (
-    <div className="about-cat">
-      <div className="about-cat-img-wrap">
-        <Image
-          src="/cat2-still.png"
-          alt="Cat"
-          width={200}
-          height={200}
-          className="about-cat-still"
-        />
-        <Image
-          src="/cat2.gif"
-          alt="Cat animated"
-          width={200}
-          height={200}
-          unoptimized
-          className="about-cat-gif"
-        />
-      </div>
+    <div
+      className="about-cat"
+      onMouseEnter={() => { gif.play(); setHovered(true); }}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <StillToGif
+        still="/cat2-still.png"
+        gif={gif}
+        alt="Cat"
+        playing={hovered}
+        className="about-cat-img-wrap"
+      />
     </div>
   );
 }

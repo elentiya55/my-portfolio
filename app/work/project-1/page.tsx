@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import StickyBackArrow from '@/components/StickyBackArrow';
 
@@ -14,8 +15,12 @@ export default function Project1Page() {
         <h1 className="cs-title">Flora &amp; Fauna: Reimagined</h1>
 
         {/* Hero image */}
-        <img
+        <Image
           src="/case-studies/project-1/1.png"
+          width={2704}
+          height={1624}
+          sizes="(max-width: 1100px) 100vw, 1100px"
+          loading="eager"
           alt="Flora & Fauna: Reimagined hero"
           className="cs-hero-img"
         />
@@ -39,8 +44,11 @@ export default function Project1Page() {
 
         {/* Problem statement */}
         <div className="cs-two-col">
-          <img
+          <Image
             src="/case-studies/project-1/2.png"
+            width={2704}
+            height={1442}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="Flora & Fauna existing website"
             className="cs-col-img"
           />
@@ -78,8 +86,11 @@ export default function Project1Page() {
               </li>
             </ol>
           </div>
-          <img
+          <Image
             src="/case-studies/project-1/3.png"
+            width={1756}
+            height={1062}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="Research insights"
             className="cs-col-img"
           />
@@ -110,8 +121,11 @@ export default function Project1Page() {
 
         {/* Research */}
         <div className="cs-two-col">
-          <img
+          <Image
             src="/case-studies/project-1/4.png"
+            width={1662}
+            height={1410}
+            sizes="(max-width: 768px) 100vw, 550px"
             alt="Card sorting exercise"
             className="cs-col-img"
           />
@@ -128,8 +142,8 @@ export default function Project1Page() {
 
         {/* Image pair */}
         <div className="cs-img-pair">
-          <img src="/case-studies/project-1/5.png" alt="Color palette explorations" className="cs-pair-img" />
-          <img src="/case-studies/project-1/6.png" alt="IA restructure" className="cs-pair-img" />
+          <Image src="/case-studies/project-1/5.png" width={2210} height={1150} sizes="(max-width: 768px) 100vw, 550px" alt="Color palette explorations" className="cs-pair-img" />
+          <Image src="/case-studies/project-1/6.png" width={1740} height={1046} sizes="(max-width: 768px) 100vw, 550px" alt="IA restructure" className="cs-pair-img" />
         </div>
 
         <hr className="cs-divider" />
@@ -154,8 +168,11 @@ export default function Project1Page() {
         <hr className="cs-divider" />
 
         {/* Image 7 */}
-        <img
+        <Image
           src="/case-studies/project-1/7.png"
+          width={2322}
+          height={1340}
+          sizes="(max-width: 1100px) 100vw, 1100px"
           alt="Final design screens"
           className="cs-full-img"
         />

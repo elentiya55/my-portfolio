@@ -70,7 +70,7 @@ export default function Nav() {
   };
 
   return (
-    <nav className="nav">
+    <nav className="nav" style={{ viewTransitionName: 'site-nav' }}>
       <Link href="/" className="nav-logo">
         <svg
           className="nav-logo-svg"

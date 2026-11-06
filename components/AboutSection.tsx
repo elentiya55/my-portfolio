@@ -1,26 +1,29 @@
 'use client';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
+import StillToGif, { useGif } from '@/components/StillToGif';
+import Image from 'next/image';
 
 function OrchidGraphic() {
+  const gif = useGif('/orchid-animated.gif');
   const [playing, setPlaying] = useState(false);
-  const [key, setKey] = useState(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleEnter = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    setKey(k => k + 1);
+    gif.play();
     setPlaying(true);
     timerRef.current = setTimeout(() => setPlaying(false), 2100);
   };
 
   return (
     <div className="about-orchid" onMouseEnter={handleEnter}>
-      <img
-        key={playing ? key : 'static'}
-        src={playing ? `/orchid-animated.gif?k=${key}` : '/orchid-static.png'}
+      <StillToGif
+        still="/orchid-static.png"
+        gif={gif}
         alt="Illustrated orchid flower"
-        draggable={false}
+        playing={playing}
+        style={{ width: '100%', height: '100%' }}
       />
     </div>
   );
@@ -34,8 +37,11 @@ export default function AboutSection({ isWhimsy }: { isWhimsy: boolean }) {
         <OrchidGraphic />
       ) : (
         <div className="about-corp-photo-wrap">
-          <img
+          <Image
             src="/about-baby.png"
+            width={1135}
+            height={2000}
+            sizes="300px"
             alt="Baby photo of Evelyn"
             className="about-corp-img"
           />
@@ -52,21 +58,30 @@ export default function AboutSection({ isWhimsy }: { isWhimsy: boolean }) {
       {/* Right */}
       {isWhimsy ? (
         <div className="about-photos-stack">
-          <img
+          <Image
             src="/about-baby.png"
+            width={1135}
+            height={2000}
+            sizes="300px"
             alt="Baby photo of Evelyn"
             className="about-stack-back"
           />
-          <img
+          <Image
             src="/about-grownup.png"
+            width={950}
+            height={1334}
+            sizes="300px"
             alt="Grown up photo of Evelyn"
             className="about-stack-front"
           />
         </div>
       ) : (
         <div className="about-corp-photo-wrap">
-          <img
+          <Image
             src="/about-grownup.png"
+            width={950}
+            height={1334}
+            sizes="300px"
             alt="Grown up photo of Evelyn"
             className="about-corp-img"
           />

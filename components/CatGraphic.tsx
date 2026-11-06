@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import StillToGif, { useGif } from '@/components/StillToGif';
 
 export default function CatGraphic() {
-  const [gifKey, setGifKey] = useState(0);
+  const gif = useGif('/cat-animated.gif');
   const [hovered, setHovered] = useState(false);
 
   const handleMouseEnter = () => {
-    setGifKey(k => k + 1);
+    gif.play();
     setHovered(true);
   };
 
@@ -17,12 +18,12 @@ export default function CatGraphic() {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
     >
-      <img
-        key={hovered ? gifKey : 'static'}
-        src={hovered ? `/cat-animated.gif?k=${gifKey}` : '/cat-static.png'}
+      <StillToGif
+        still="/cat-static.png"
+        gif={gif}
         alt="Hand-drawn black cat illustration"
-        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-        draggable={false}
+        playing={hovered}
+        style={{ width: '100%', height: '100%' }}
       />
     </div>
   );
