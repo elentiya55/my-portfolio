@@ -4,8 +4,8 @@ import Image from 'next/image';
 
 export default function ReadingCard() {
   const book = {
-    title: 'The Dark Lord\'s Guide to Dating (and Other War Crimes)',
-    author: 'Tiffany Hunt',
+    title: 'The Poison Daughter',
+    author: 'Sheila Masterson',
     cover: '/book-current.jpg',
   };
 
