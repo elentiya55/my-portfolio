@@ -272,7 +272,11 @@ body {
 }
 
 [data-theme="corporate"] .page-content.home-page {
-  padding-top: calc(var(--nav-height) + 26.5px);
+  padding-top: calc(var(--nav-height) + 51.5px);
+}
+
+.page-content.home-page {
+  padding-top: calc(var(--nav-height) + 25px);
 }
 
 /* ── Hero ── */
@@ -1174,7 +1178,7 @@ body {
 /* ── Work Page ── */
 .page-content.work-page,
 [data-theme="corporate"] .page-content.work-page {
-  padding-top: var(--nav-height);
+  padding-top: calc(var(--nav-height) + 25px);
 }
 
 .work-page-inner {
@@ -1276,7 +1280,7 @@ body {
 /* ── Gallery Page ── */
 .page-content.gallery-page,
 [data-theme="corporate"] .page-content.gallery-page {
-  padding-top: var(--nav-height);
+  padding-top: calc(var(--nav-height) + 25px);
 }
 
 .gallery-page-inner {
