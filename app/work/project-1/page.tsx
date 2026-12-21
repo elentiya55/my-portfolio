@@ -332,7 +332,7 @@ export default function Project1Page() {
             <p className="cs-label">Iteration</p>
             <h2 className="ff-heading">Critique gave us our final design.</h2>
             <p className="cs-body">
-              We presented each design step to our class for peer critique. Every page shifted closer to it's final design with every round.
+              We presented each design step to our class for peer critique. Every page shifted closer to its final design with every round.
             </p>
           </div>
 
