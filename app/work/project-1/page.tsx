@@ -330,7 +330,7 @@ export default function Project1Page() {
         <section id="iteration" className="ff-section">
           <div className="ff-text">
             <p className="cs-label">Iteration</p>
-            <h2 className="ff-heading">Critique gave us our final deisgn.</h2>
+            <h2 className="ff-heading">Critique gave us our final design.</h2>
             <p className="cs-body">
               We presented each design step to our class for peer critique. Every page shifted closer to it's final design with every round.
             </p>
