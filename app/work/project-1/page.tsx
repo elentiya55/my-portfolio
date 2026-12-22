@@ -48,7 +48,7 @@ const decisions = [
       '“Reserve Table” and “Order Ahead” now sit side by side, directly under the hero and right when you open the site.',
     evidence:
       'Connection Seekers and Study Bunch dine in, and Busy Bees order ahead. These options need to be readily accessible for whoever needs it, whenever they need it.',
-    tradeoff: "There isn't a strong hook into the site which could potentially deter further scrolling.",
+    tradeoff: "There isn’t a strong hook into the site which could potentially deter further scrolling.",
     clip: { src: `${IMG}/cta-hover.mp4`, w: 2164, h: 376, label: 'Final homepage buttons, Reserve Table and Order Ahead, side by side with their hover states' },
   },
   {
@@ -64,7 +64,7 @@ const decisions = [
   },
   {
     title: 'Put the people back on the site.',
-    decision: 'We added a more in-depth "Our Story" page as well as stayed true to the original site by preserving the entire staff page.',
+    decision: 'We added a more in-depth “Our Story” page as well as stayed true to the original site by preserving the entire staff page.',
     evidence: 'Reviews consistently praised the staff so they deserved to be highlighted. All the competitor sites we reviewed also had some form of this section.',
     tradeoff: 'It’s content the cafe has to keep up to date.',
     media: { src: `${IMG}/decision-family.jpg`, w: 1512, h: 1600, alt: 'Our Family page: the executive chef and manager with bios, then a grid of staff portraits' },
@@ -94,9 +94,9 @@ export default function Project1Page() {
             Redesigning a Savannah cafe’s website so guests can reach the menu, a table, or a pastry order in one click.
           </p>
           <Image
-            src={`${IMG}/1.png`}
-            width={2704}
-            height={1624}
+            src={`${IMG}/hero-crop.png`}
+            width={1920}
+            height={962}
             sizes="(max-width: 1100px) 100vw, 1100px"
             loading="eager"
             alt="The redesigned Flora & Fauna homepage shown on a laptop"
@@ -140,11 +140,11 @@ export default function Project1Page() {
             <p className="cs-label">The problem</p>
             <h2 className="ff-heading">The site was built around a template, not the guests.</h2>
             <p className="cs-body">
-              Flora &amp; Fauna is a bakery, cafe and supper club in Savannah’s Starland district. It occupy's the space where the beloved Back in the Day Bakery used to be, and it honors it's predecessor well. In person it’s a local favorite, with 4.7 stars on
-              Google. Online, its navigation and experience just didn't hold up.
+              Flora &amp; Fauna is a bakery, cafe and supper club in Savannah’s Starland district. It occupies the space where the beloved Back in the Day Bakery used to be, and it honors its predecessor well. In person it’s a local favorite, with 4.7 stars on
+              Google. Online, its navigation and experience just didn’t hold up.
             </p>
             <p className="cs-body">
-              Links to outside sites weren't clear and looked like internal pages. The salmon nav text on teal measured 2.0:1 contrast, less than half the 4.5:1 that WCAG AA requires. For a flourishing restaurant, a confusing website can cost a first
+              Links to outside sites weren’t clear and looked like internal pages. The salmon nav text on teal measured 2.0:1 contrast, less than half the 4.5:1 that WCAG AA requires. For a flourishing restaurant, a confusing website can cost a first
               visit.
             </p>
           </div>
@@ -242,7 +242,7 @@ export default function Project1Page() {
             <p className="cs-label">The card sort</p>
             <h2 className="ff-heading">Twelve people showed us our navigation was still too crowded.</h2>
             <p className="cs-body">
-              Our first redesign of the sitemap trimmed the nav to six items. However, we kept F &amp; F's five partner names (Strange Bird,
+              Our first redesign of the sitemap trimmed the nav to six items. However, we kept F &amp; F’s five partner names (Strange Bird,
               Farm Bluffton, Common Thread, Farm Hospitality Group and Rootstock Community Foundation) in the About drop down. We
               suspected guests wouldn’t know what those were, so we ran an open card sort with 12 participants in
               person, sorting 17 cards.
@@ -276,7 +276,7 @@ export default function Project1Page() {
               <span className="ff-circle" style={{ left: '41.3%', top: '1.8%', width: '17.5%', height: '14.8%' }} aria-hidden="true" />
             </div>
             <figcaption className="cs-caption">
-              The card sort board that brought us the "Ordering &amp; More" nav option.
+              The card sort board that brought us the “Ordering &amp; More” nav option.
             </figcaption>
           </figure>
         </section>
@@ -320,7 +320,7 @@ export default function Project1Page() {
                       <Image key={p.src} src={p.src} width={p.w} height={p.h} sizes="(max-width: 768px) 100vw, 540px" alt={p.alt} className="ff-img" />
                     ))}
                   </div>
-                  <figcaption className="cs-caption">Fun interaction: the light daytime menu and the dark dinner menu show the cafe's day/night aesthetic difference without a word.</figcaption>
+                  <figcaption className="cs-caption">Fun interaction: the light daytime menu and the dark dinner menu show the cafe’s day/night aesthetic difference without a word.</figcaption>
                 </figure>
               )}
               {d.video && (

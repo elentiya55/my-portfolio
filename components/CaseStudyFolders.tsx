@@ -21,18 +21,10 @@ const FOLDERS = [
     image: '/case-studies/project-2/1.png',
     href: '/work/project-2',
   },
-  {
-    tab: 'Case Study 3.0',
-    title: 'Daily Garden: Savannah',
-    desc: 'A new way to learn about Savannah and local species.',
-    skills: ['Vibe Coding', 'Interactive Design', 'UI/UX'],
-    image: '/work/project3-2.jpg',
-    href: '/work/project-3',
-  },
 ];
 
-const WHIMSY_COLORS = ['#faeee6', '#ffe5e6', '#d7f4da'];
-const CORPORATE_COLORS = ['#e4e4e4', '#d1d1d1', '#b2b2b2'];
+const WHIMSY_COLORS = ['#faeee6', '#ffe5e6'];
+const CORPORATE_COLORS = ['#e4e4e4', '#d1d1d1'];
 
 export default function CaseStudyFolders({ isWhimsy }: { isWhimsy: boolean }) {
   const colors = isWhimsy ? WHIMSY_COLORS : CORPORATE_COLORS;

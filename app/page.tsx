@@ -23,7 +23,7 @@ export default function Home() {
       {/* ── Hero ── */}
       <section className="hero-section">
         <div style={!isWhimsy ? { paddingTop: '93px' } : undefined}>
-          <p className="hero-greeting">Hello I&apos;m Evelyn -</p>
+          <p className="hero-greeting">Hello I’m Evelyn -</p>
           <h1 className="hero-headline">
             An architect of the{' '}
             <span style={{ whiteSpace: 'nowrap' }}>human experience.</span>

@@ -8,7 +8,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <h2 className="footer-heading">Let&apos;s keep in touch</h2>
+      <h2 className="footer-heading">Let’s keep in touch</h2>
       <div className="footer-links">
         <a href="https://instagram.com/designing.evelyn" className="footer-link" target="_blank" rel="noopener noreferrer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

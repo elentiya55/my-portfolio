@@ -10,6 +10,14 @@ type NowPlaying = {
   songUrl?: string | null;
 };
 
+// Spotify sends straight quotes; show curly ones to match the rest of the site
+const curly = (text: string) =>
+  text
+    .replace(/(^|[\s([])"/g, '$1“')
+    .replace(/"/g, '”')
+    .replace(/(^|[\s([“])'(?!\d)/g, '$1‘')
+    .replace(/'/g, '’');
+
 export default function SpotifyCard() {
   const [data, setData] = useState<NowPlaying>({ isPlaying: false });
 
@@ -29,8 +37,8 @@ export default function SpotifyCard() {
     return () => clearInterval(interval);
   }, []);
 
-  const title = data.title ?? 'Not playing';
-  const artist = data.artist ?? null;
+  const title = data.title ? curly(data.title) : 'Not playing';
+  const artist = data.artist ? curly(data.artist) : null;
 
   const content = (
     <div className="about-spotify">

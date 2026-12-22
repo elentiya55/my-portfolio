@@ -23,7 +23,7 @@ const EXPERIENCES = [
 const EDUCATION = [
   {
     name: 'Savannah College of Art and Design',
-    role: 'B.F.A. User Experience Design | Minors in Industrial Design and Design for Sustainability',
+    role: 'B.F.A. User Experience Design | Minor in Industrial Design',
     years: '2025 – Present',
   },
 ];

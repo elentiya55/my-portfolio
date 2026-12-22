@@ -24,15 +24,6 @@ const PROJECTS = [
     imageZooms: [1, 1.25, 1],
     href: '/work/project-2',
   },
-  {
-    id: 3,
-    title: 'Daily Garden: Savannah',
-    description: 'A new way to learn about Savannah and local species.',
-    tags: ['Vibe Coding', 'Interactive Design', 'UI/UX'],
-    tilts: [6, -4, 5],
-    images: ['/work/project3-1.png', '/work/project3-2.jpg', '/work/project3-3.png'],
-    href: '/work/project-3',
-  },
 ];
 
 export default function WorkPage() {
