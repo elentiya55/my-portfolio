@@ -2616,7 +2616,9 @@ body {
 }
 .ff-sitemap-arrow {
   position: absolute;
-  right: -30px;
+  /* middle of the gap: 24px card padding + half the 20px gap */
+  right: -34px;
+  transform: translateX(50%);
   font-size: 22px;
   color: var(--color-text-secondary);
 }
@@ -2713,7 +2715,17 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-.ff-video { background: var(--color-nav); }
+.ff-video { background: var(--color-nav); overflow: hidden; }
+/* scaled up a hair to crop the black pixels at the sides of the recordings */
+.ff-video video { display: block; width: 100%; height: auto; transform: scale(1.006); }
+/* 2164x376 recording, cropped mostly on the left and bottom so the buttons sit dead center */
+.ff-video--cta { aspect-ratio: 2116 / 364; }
+.ff-video--cta video {
+  width: calc(100% * 2164 / 2116);
+  max-width: none;
+  margin: calc(-100% * 4.6 / 2116) 0 0 calc(-100% * 44 / 2116);
+  transform: none;
+}
 
 /* ── Iteration ── */
 .ff-iter {

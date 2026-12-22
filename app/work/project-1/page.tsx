@@ -49,7 +49,7 @@ const decisions = [
     evidence:
       'Connection Seekers and Study Bunch dine in, and Busy Bees order ahead. These options need to be readily accessible for whoever needs it, whenever they need it.',
     tradeoff: "There isn't a strong hook into the site which could potentially deter further scrolling.",
-    media: { src: `${IMG}/decision-doors.jpg`, w: 1512, h: 250, alt: 'Final homepage buttons: Reserve Table and Order Ahead, side by side on cream' },
+    clip: { src: `${IMG}/cta-hover.mp4`, w: 2164, h: 376, label: 'Final homepage buttons, Reserve Table and Order Ahead, side by side with their hover states' },
   },
   {
     title: 'One menu page, four menus at your fingertips.',
@@ -306,6 +306,13 @@ export default function Project1Page() {
                   <Image src={d.media.src} width={d.media.w} height={d.media.h} sizes="(max-width: 768px) 100vw, 680px" alt={d.media.alt} className="ff-img" />
                 </figure>
               )}
+              {d.clip && (
+                <figure className="ff-figure ff-text">
+                  <div className="ff-img ff-video ff-video--cta">
+                    <video src={d.clip.src} width={d.clip.w} height={d.clip.h} autoPlay muted loop playsInline aria-label={d.clip.label} />
+                  </div>
+                </figure>
+              )}
               {d.pair && (
                 <figure className="ff-figure ff-wide">
                   <div className="ff-pair">
@@ -318,7 +325,9 @@ export default function Project1Page() {
               )}
               {d.video && (
                 <figure className="ff-figure ff-wide">
-                  <video className="ff-img ff-video" src={d.video.src} autoPlay muted loop playsInline aria-label={d.video.label} />
+                  <div className="ff-img ff-video">
+                    <video src={d.video.src} autoPlay muted loop playsInline aria-label={d.video.label} />
+                  </div>
                   <figcaption className="cs-caption">Interaction only reads as interaction when it moves. These are the states I built in the prototype.</figcaption>
                 </figure>
               )}
