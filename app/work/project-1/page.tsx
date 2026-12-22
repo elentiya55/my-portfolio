@@ -64,7 +64,7 @@ const decisions = [
   },
   {
     title: 'Put the people back on the site.',
-    decision: 'We added added a more indepth "Our Story" page as well as stayed true to the original site by preserving the entire staff page.',
+    decision: 'We added a more in-depth "Our Story" page as well as stayed true to the original site by preserving the entire staff page.',
     evidence: 'Reviews consistently praised the staff so they deserved to be highlighted. All the competitor sites we reviewed also had some form of this section.',
     tradeoff: 'It’s content the cafe has to keep up to date.',
     media: { src: `${IMG}/decision-family.jpg`, w: 1512, h: 1600, alt: 'Our Family page: the executive chef and manager with bios, then a grid of staff portraits' },
@@ -421,7 +421,7 @@ export default function Project1Page() {
         <section id="reflection" className="ff-section">
           <div className="ff-text">
             <p className="cs-label">Reflection</p>
-            <h2 className="ff-heading">What I’d do beyond our breif.</h2>
+            <h2 className="ff-heading">What I’d do beyond our brief.</h2>
             <ul className="ff-reflect">
               <li>
                 <strong>Mobile is next.</strong> We designed for desktop only, but a cafe site often gets checked on a phone on the way there. That’s the first thing I’d design.
