@@ -4,7 +4,9 @@ import { useTheme } from '@/components/ThemeProvider';
 
 type PathDef = { type: 'path'; d: string } | { type: 'polygon'; points: string };
 
-const ICONS: { id: string; label: string; paths: PathDef[] }[] = [
+type Icon = { id: string; label: string; paths: PathDef[] };
+
+export const ICONS: Icon[] = [
   {
     id: 'after-effects',
     label: 'After Effects',
@@ -72,6 +74,23 @@ const ICONS: { id: string; label: string; paths: PathDef[] }[] = [
 const BOUNCE_DELAYS = ICONS.map((_, i) => (i * 2.8) / ICONS.length);
 const SPEED = 0.6;
 
+export function SkillIcon({ icon, index }: { icon: Icon; index: number }) {
+  return (
+    <div className="carousel-icon" style={{ animationDelay: `${BOUNCE_DELAYS[index % ICONS.length]}s` }}>
+      <svg viewBox="0 0 50 50" width="50" height="50" role="img" aria-label={icon.label}>
+        {icon.paths.map((p, i) =>
+          p.type === 'polygon' ? (
+            <polygon key={i} points={p.points} />
+          ) : (
+            <path key={i} d={p.d} />
+          )
+        )}
+      </svg>
+      <span className="carousel-label">{icon.label}</span>
+    </div>
+  );
+}
+
 export default function SkillsCarousel() {
   const { theme } = useTheme();
   const iconSet = [...ICONS, ...ICONS];
@@ -100,29 +119,14 @@ export default function SkillsCarousel() {
 
   return (
     <section
-      className="carousel-section"
+      className="carousel-section desktop-only"
       onMouseEnter={() => { pausedRef.current = true; }}
       onMouseLeave={() => { pausedRef.current = false; }}
     >
       <div className="carousel-container" style={{ position: 'relative' }}>
         <div className="carousel-track" ref={trackRef}>
           {iconSet.map((icon, idx) => (
-            <div
-              key={`${icon.id}-${idx}`}
-              className="carousel-icon"
-              style={{ animationDelay: `${BOUNCE_DELAYS[idx % ICONS.length]}s` }}
-            >
-              <svg viewBox="0 0 50 50" width="50" height="50" aria-label={icon.label}>
-                {icon.paths.map((p, i) =>
-                  p.type === 'polygon' ? (
-                    <polygon key={i} points={p.points} />
-                  ) : (
-                    <path key={i} d={p.d} />
-                  )
-                )}
-              </svg>
-              <span className="carousel-label">{icon.label}</span>
-            </div>
+            <SkillIcon key={`${icon.id}-${idx}`} icon={icon} index={idx} />
           ))}
         </div>
       </div>

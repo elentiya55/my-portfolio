@@ -2,11 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import StickyBackArrow from '@/components/StickyBackArrow';
 import ProgressNav from '@/components/case-study/ProgressNav';
+import ProjectMeta from '@/components/case-study/ProjectMeta';
 import { AgreementBars, ContrastSwatches, SitemapEvolution } from '@/components/case-study/FloraFaunaCharts';
 
 const IMG = '/case-studies/project-1';
 const PROTOTYPE_URL =
   'https://www.figma.com/proto/iWNRgJQ0G6Mgxk5R1uVrhV/ATEEE-that.-Design-File--Copy-?node-id=492-406&viewport=740%2C427%2C0.09&t=nPfJCCyFNvqPeIhA-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=492%3A406&page-id=0%3A1';
+
+const meta = [
+  { title: 'Role', lines: ['Project Manager', 'Interaction Designer'] },
+  { title: 'Team', lines: ['5 designers'] },
+  { title: 'Timeline', lines: ['10 Weeks'] },
+  { title: 'Tools', lines: ['Figma'] },
+  { title: 'Methods', lines: ['Field studies', 'Card sorting', 'Peer critique'] },
+];
 
 const sections = [
   { id: 'overview', label: 'Overview' },
@@ -102,13 +111,7 @@ export default function Project1Page() {
             alt="The redesigned Flora & Fauna homepage shown on a laptop"
             className="cs-hero-img ff-hero-img"
           />
-          <dl className="ff-meta">
-            <div><dt>Role</dt><dd>Project Manager<br />Interaction Designer</dd></div>
-            <div><dt>Team</dt><dd>5 designers</dd></div>
-            <div><dt>Timeline</dt><dd>10 Weeks</dd></div>
-            <div><dt>Tools</dt><dd>Figma</dd></div>
-            <div><dt>Methods</dt><dd>Field studies<br />Card sorting<br />Peer critique</dd></div>
-          </dl>
+          <ProjectMeta items={meta} />
 
           {/* ── 1 · At a glance ── */}
           <div className="ff-glance">

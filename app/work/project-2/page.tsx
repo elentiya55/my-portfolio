@@ -2,11 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import StickyBackArrow from '@/components/StickyBackArrow';
 import ProgressNav from '@/components/case-study/ProgressNav';
+import ProjectMeta from '@/components/case-study/ProjectMeta';
 import { HowItWorks, PhoneRow, PlateCompare, SupplyDots, type Phone } from '@/components/case-study/ScadRideCharts';
 
 const IMG = '/case-studies/project-2';
 const PROTOTYPE_URL =
   'https://www.figma.com/proto/905SPN5tltkiU2ke9fyWM9/Mobile-App?node-id=235-410&p=f&viewport=207%2C162%2C0.1&t=AMgaxggeYhBQHKPs-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=235%3A410&page-id=2%3A2';
+
+const meta = [
+  { title: 'Role', lines: ['Project Manager', 'UX/UI Designer'] },
+  { title: 'Team', lines: ['4 students'] },
+  { title: 'Timeline', lines: ['2 Weeks'] },
+  { title: 'Tools', lines: ['Figma', 'Google Forms'] },
+  { title: 'Methods', lines: ['Survey', 'SCAMPER', 'Peer critique'] },
+];
 
 const sections = [
   { id: 'overview', label: 'Overview' },
@@ -99,13 +108,7 @@ export default function Project2Page() {
             alt="Three SCADride screens on phones: role select, available rides, and My Rides"
             className="cs-hero-img ff-hero-img"
           />
-          <dl className="ff-meta">
-            <div><dt>Role</dt><dd>Project Manager<br />UX/UI Designer</dd></div>
-            <div><dt>Team</dt><dd>4 students</dd></div>
-            <div><dt>Timeline</dt><dd>2 Weeks</dd></div>
-            <div><dt>Tools</dt><dd>Figma<br />Google Forms</dd></div>
-            <div><dt>Methods</dt><dd>Survey<br />SCAMPER<br />Peer critique</dd></div>
-          </dl>
+          <ProjectMeta items={meta} />
 
           {/* ── 1 · At a glance ── */}
           <div className="ff-glance">

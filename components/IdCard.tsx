@@ -4,7 +4,7 @@ import Image from 'next/image';
 
 export default function IdCard() {
   return (
-    <div className="id-card-wrapper">
+    <div className="id-card-wrapper" data-tap="1000">
       <div className="id-card-clip" />
       <div className="id-card">
         <div className="id-card-photo-frame">

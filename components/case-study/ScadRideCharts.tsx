@@ -56,9 +56,7 @@ const lanes = [
 
 export function HowItWorks() {
   return (
-    <figure className="ff-figure ff-wide sr-how">
-      <p className="sr-how-app">One App</p>
-      <div className="sr-how-fork" aria-hidden="true" />
+    <figure className="ff-figure ff-wide">
       <div className="sr-lanes">
         {lanes.map((l) => (
           <div className="sr-lane" key={l.name}>

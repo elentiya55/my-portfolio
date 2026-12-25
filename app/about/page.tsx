@@ -46,6 +46,10 @@ export default function AboutPage() {
             <div className="about-bento about-bento--blurb">
               <div className="about-blurb-inner">
                 <p className="about-blurb-text">{BLURBS[photoIndex]}</p>
+                {/* Invisible copies hold the phone card at the height of the longest blurb */}
+                {BLURBS.map((text, i) => (
+                  <p key={i} className="about-blurb-text about-blurb-sizer" aria-hidden="true">{text}</p>
+                ))}
               </div>
             </div>
             <div className="about-bento-row">

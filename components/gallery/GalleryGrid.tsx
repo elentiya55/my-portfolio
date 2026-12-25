@@ -50,6 +50,12 @@ function flipFrom(origin: Rect, target: Rect) {
   };
 }
 
+// Phone layout: two columns, top to bottom, by item id
+const MOBILE_COLUMNS = [
+  [1, 8, 4, 7, 6], // Typographic Posters, Mantis, Elysian, Ruby, Fly Into The Sun
+  [5, 2, 9, 3],    // Remnants, Fish Screwdriver, Psyche, Rays With Plumeria
+];
+
 export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const { theme } = useTheme();
   const [selected, setSelected] = useState<GalleryItem | null>(null);
@@ -117,6 +123,13 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const col2 = items.filter(i => i.column === 2);
   const col3 = items.filter(i => i.column === 3);
 
+  // Anything not placed yet (a newly added piece) goes at the end of the first column
+  const placed = MOBILE_COLUMNS.flat();
+  const mobileColumns = MOBILE_COLUMNS.map((ids, i) => [
+    ...ids.flatMap(id => items.find(item => item.id === id) ?? []),
+    ...(i === 0 ? items.filter(item => !placed.includes(item.id)) : []),
+  ]);
+
   const renderItem = (item: GalleryItem) => (
     <div
       key={item.id}
@@ -128,7 +141,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
         src={item.image}
         width={item.width}
         height={item.height}
-        sizes="(max-width: 768px) 100vw, 33vw"
+        sizes="(max-width: 768px) 50vw, 33vw"
         alt={item.title}
         className="gallery-item-img"
       />
@@ -139,7 +152,12 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
 
   return (
     <>
-      <div className="gallery-masonry">
+      <div className="gallery-masonry mobile-only">
+        {mobileColumns.map((column, i) => (
+          <div className="gallery-col" key={i}>{column.map(renderItem)}</div>
+        ))}
+      </div>
+      <div className="gallery-masonry desktop-only">
         <div className="gallery-col">{col1.map(renderItem)}</div>
         <div className="gallery-col">{col2.map(renderItem)}</div>
         <div className="gallery-col">{col3.map(renderItem)}</div>

@@ -40,6 +40,7 @@ export default function WorkPage() {
               {project.images.map((src, i) => (
                 <div
                   key={i}
+                  data-tap="1000"
                   className={`work-img-box${!isWhimsy ? ' work-img-box--corp' : ''}`}
                   style={isWhimsy ? { transform: `rotate(${project.tilts[i]}deg)` } : undefined}
                 >

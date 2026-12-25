@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ThemeToggle from '@/components/ThemeToggle';
+import MobileMenu, { MenuButton } from '@/components/mobile/MobileMenu';
 
 const links = [
   { href: '/work', label: 'Work' },
@@ -19,6 +20,8 @@ export default function Nav() {
   const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -69,9 +72,21 @@ export default function Nav() {
     }
   };
 
+  // The logo goes home; partway down Home itself, it scrolls back up
+  const onLogoClick = (e: MouseEvent) => {
+    closeMenu();
+    if (!isHome || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || window.scrollY <= 0) return;
+    e.preventDefault();
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Next frame, once the menu has let go of the page
+    requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' }));
+  };
+
   return (
-    <nav className="nav" style={{ viewTransitionName: 'site-nav' }}>
-      <Link href="/" className="nav-logo">
+    <nav className={`nav${menuOpen ? ' is-menu-open' : ''}${scrolled ? ' is-scrolled' : ''}`} style={{ viewTransitionName: 'site-nav' }}>
+      {/* Inside the nav so it can slide over the toggle but under the logo and menu button */}
+      <MobileMenu open={menuOpen} links={links} activeIndex={activeIndex} onClose={closeMenu} />
+      <Link href="/" className="nav-logo" aria-label="Evelyn Swanson, home" onClick={onLogoClick}>
         <svg
           className="nav-logo-svg"
           xmlns="http://www.w3.org/2000/svg"
@@ -86,8 +101,7 @@ export default function Nav() {
           <polygon className="logo-stroke" points="23.01 65.42 23.01 33.08 45.26 .75 23.01 65.42" />
         </svg>
         <span
-          className="nav-logo-text"
-          style={{ opacity: scrolled ? 0 : 1, transition: 'opacity 0.4s ease' }}
+          className={`nav-logo-text${scrolled ? ' is-scrolled' : ''}`}
         >
           Evelyn Swanson{' '}
           <span className="nav-logo-divider">| Portfolio</span>
@@ -95,7 +109,7 @@ export default function Nav() {
       </Link>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <ThemeToggle />
+        <div style={{ display: 'contents' }} inert={menuOpen}><ThemeToggle /></div>
         <div
           className="nav-links-container"
           ref={containerRef}
@@ -135,6 +149,7 @@ export default function Nav() {
           )
         ))}
         </div>
+        <MenuButton open={menuOpen} onClick={() => setMenuOpen(o => !o)} />
       </div>
     </nav>
   );

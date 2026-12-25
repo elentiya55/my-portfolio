@@ -5,6 +5,8 @@ import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import Nav from "@/components/Nav";
 import CustomCursor from "@/components/CustomCursor";
+import TapEffects from "@/components/mobile/TapEffects";
+import StartAtTop from "@/components/mobile/StartAtTop";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -33,6 +35,8 @@ export default function RootLayout({
       <body className={`${lora.variable} ${montserrat.variable}`}>
         <ThemeProvider>
           <CustomCursor />
+          <TapEffects />
+          <StartAtTop />
           <Nav />
           {children}
         </ThemeProvider>

@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { Fragment } from 'react';
 import Image from 'next/image';
 
-const FOLDERS = [
+export const FOLDERS = [
   {
     tab: 'Case Study 1.0',
     title: 'Flora & Fauna: Reimagined',
     desc: 'A fresh new look to a local Savannah favorite.',
     skills: ['Figma', 'User Testing', 'Interactive Design'],
     image: '/case-studies/project-1/1.png',
+    images: ['/work/project1-1.png', '/work/project1-2.png', '/work/project1-3.png'],
     href: '/work/project-1',
   },
   {
@@ -19,12 +20,13 @@ const FOLDERS = [
     desc: 'Rides for students, by students, a safer way to travel.',
     skills: ['UI/UX', 'Figma', 'User Research'],
     image: '/case-studies/project-2/1.png',
+    images: ['/work/project2-1.png', '/work/project2-2.png', '/work/project2-3.png'],
     href: '/work/project-2',
   },
 ];
 
-const WHIMSY_COLORS = ['#faeee6', '#ffe5e6'];
-const CORPORATE_COLORS = ['#e4e4e4', '#d1d1d1'];
+export const WHIMSY_COLORS = ['#faeee6', '#ffe5e6'];
+export const CORPORATE_COLORS = ['#e4e4e4', '#d1d1d1'];
 
 export default function CaseStudyFolders({ isWhimsy }: { isWhimsy: boolean }) {
   const colors = isWhimsy ? WHIMSY_COLORS : CORPORATE_COLORS;

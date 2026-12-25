@@ -36,14 +36,15 @@ export default function AboutSection({ isWhimsy }: { isWhimsy: boolean }) {
       {isWhimsy ? (
         <OrchidGraphic />
       ) : (
-        <div className="about-corp-photo-wrap">
+        <div className="about-corp-photo-wrap about-corp-photo-wrap--golf">
           <Image
             src="/about-baby.png"
             width={1135}
             height={2000}
             sizes="300px"
-            alt="Baby photo of Evelyn"
+            alt="Evelyn mid-swing at a driving range"
             className="about-corp-img"
+            data-tap="1000"
           />
         </div>
       )}
@@ -63,27 +64,30 @@ export default function AboutSection({ isWhimsy }: { isWhimsy: boolean }) {
             width={1135}
             height={2000}
             sizes="300px"
-            alt="Baby photo of Evelyn"
+            alt="Evelyn mid-swing at a driving range"
             className="about-stack-back"
+            data-tap="1000"
           />
           <Image
             src="/about-grownup.png"
             width={950}
             height={1334}
             sizes="300px"
-            alt="Grown up photo of Evelyn"
+            alt="Evelyn sitting in a leather chair"
             className="about-stack-front"
+            data-tap="1000"
           />
         </div>
       ) : (
-        <div className="about-corp-photo-wrap">
+        <div className="about-corp-photo-wrap about-corp-photo-wrap--chair">
           <Image
             src="/about-grownup.png"
             width={950}
             height={1334}
             sizes="300px"
-            alt="Grown up photo of Evelyn"
+            alt="Evelyn sitting in a leather chair"
             className="about-corp-img"
+            data-tap="1000"
           />
         </div>
       )}
