@@ -11,15 +11,14 @@ import { useIsMobile } from '@/lib/mobile';
    scroll position plays everything on it. Times are in steps of STEP_VH.
 
    Folder rests -> its images pop up -> they drop as the next folder rises
-   ... -> "Like what you see?" fades in as the tools bar rises -> tools slide
-   right to left -> page unlocks */
+   ... -> "Like what you see?" fades in as the tools bar rises -> page unlocks.
+   The tools drift by themselves (m-tools-drift in globals.css) */
 const STEP_VH = 80;
 const FOLDER_STEP = 1.5;
 const LAST_REST = (FOLDERS.length - 1) * FOLDER_STEP;
 const TOOLS_RISE = LAST_REST + 0.8;
-const TOOLS_START = TOOLS_RISE + 0.6;
-const TOOLS_END = TOOLS_START + 1.5;
-const TOTAL = TOOLS_END + 0.1;
+const TOOLS_IN = TOOLS_RISE + 0.6;
+const TOTAL = TOOLS_IN + 0.1;
 const DROP = 60; // px the folders sit low until the tools bar rises
 
 const linear = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
@@ -34,7 +33,6 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
   const pinRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
   const colors = isWhimsy ? WHIMSY_COLORS : CORPORATE_COLORS;
 
   // Home scrolls one section per swipe; the rules are under "section-by-section scroll" in globals.css.
@@ -51,8 +49,7 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
     const pin = pinRef.current;
     const cta = ctaRef.current;
     const bar = barRef.current;
-    const track = trackRef.current;
-    if (!isMobile || !scene || !pin || !cta || !bar || !track) return;
+    if (!isMobile || !scene || !pin || !cta || !bar) return;
 
     const folders = Array.from(pin.querySelectorAll<HTMLElement>('.m-folder'));
     let frame = 0;
@@ -72,18 +69,12 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
         folder.style.setProperty('--pop', pop.toFixed(4));
       });
 
-      const ctaIn = eased(p, TOOLS_RISE, TOOLS_START);
+      const ctaIn = eased(p, TOOLS_RISE, TOOLS_IN);
       pin.style.setProperty('--drop', `${((1 - ctaIn) * DROP).toFixed(2)}px`);
       cta.style.opacity = String(ctaIn);
       cta.style.visibility = ctaIn > 0 ? 'visible' : 'hidden';
 
-      bar.style.transform = `translateY(${(1 - eased(p, TOOLS_RISE, TOOLS_START)) * 260}px)`;
-
-      // From the first tool peeking in on the right to the last one resting in the right quarter
-      const last = track.lastElementChild as HTMLElement;
-      const from = bar.clientWidth - 76;
-      const to = bar.clientWidth * 0.875 - (last.offsetLeft + last.offsetWidth / 2);
-      track.style.transform = `translateX(${from + (to - from) * linear(p, TOOLS_START, TOOLS_END)}px)`;
+      bar.style.transform = `translateY(${(1 - ctaIn) * 260}px)`;
     };
 
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(draw); };
@@ -136,8 +127,8 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
         </div>
 
         <div className="m-tools" ref={barRef}>
-          <div className="m-tools-track" ref={trackRef}>
-            {ICONS.map((icon, i) => <SkillIcon key={icon.id} icon={icon} index={i} />)}
+          <div className="m-tools-track">
+            {[...ICONS, ...ICONS].map((icon, i) => <SkillIcon key={i} icon={icon} index={i} />)}
           </div>
         </div>
       </div>

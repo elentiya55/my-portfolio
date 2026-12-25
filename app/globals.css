@@ -3457,7 +3457,8 @@ body {
     overflow: hidden;
     transform: translateY(260px);
   }
-  .m-tools-track { position: relative; display: flex; gap: 56px; width: max-content; will-change: transform; }
+  /* Two sets of icons drift left on their own; one set is 8 x (44 + 56) = 800px, at desktop's 36px a second */
+  .m-tools-track { display: flex; gap: 56px; width: max-content; animation: m-tools-drift 22.2s linear infinite; }
   .m-tools .carousel-icon,
   .m-tools .carousel-icon svg { width: 44px; height: 44px; }
   .m-tools .carousel-label { display: none; }
@@ -3603,7 +3604,16 @@ body {
   .about-bento--reading { grid-area: reading; min-height: 224px; }
   .about-card-label { letter-spacing: 0.02em; }
   .about-spotify, .about-reading, .about-ghin, .about-cat { padding: 14px 10px; }
-  .about-spotify-body { padding-top: 0; top: 0; }
+  /* Song sits in the true center of the card: the bottom padding balances the label */
+  .about-bento--spotify > a { display: block; height: 100%; }
+  .about-spotify-body { padding: 0 0 17px; top: 0; }
+  .about-cat-loop {
+    width: 200px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    background: url('/cat2-frames.png') 0 0 / 400% 400% no-repeat;
+    animation: cat2-loop 3.7s step-end infinite;
+  }
   .about-spotify-song, .about-reading-title { font-size: 14px; }
   .about-reading-cover-wrap { width: 64px; height: 96px; }
   .photo-shuffle { height: auto; }
@@ -3712,6 +3722,27 @@ body {
   35.417% { background-position-x: 100.0000%; }
   40.476%, 100% { background-position-x: 0%; }
 }
+/* cat2-frames.png: 16 frames in a 4 x 4 grid at 0.1s, then the same 2s rest */
+@keyframes cat2-loop {
+  0.000% { background-position: 0.0000% 0.0000%; }
+  2.703% { background-position: 33.3333% 0.0000%; }
+  5.405% { background-position: 66.6667% 0.0000%; }
+  8.108% { background-position: 100.0000% 0.0000%; }
+  10.811% { background-position: 0.0000% 33.3333%; }
+  13.514% { background-position: 33.3333% 33.3333%; }
+  16.216% { background-position: 66.6667% 33.3333%; }
+  18.919% { background-position: 100.0000% 33.3333%; }
+  21.622% { background-position: 0.0000% 66.6667%; }
+  24.324% { background-position: 33.3333% 66.6667%; }
+  27.027% { background-position: 66.6667% 66.6667%; }
+  29.730% { background-position: 100.0000% 66.6667%; }
+  32.432% { background-position: 0.0000% 100.0000%; }
+  35.135% { background-position: 33.3333% 100.0000%; }
+  37.838% { background-position: 66.6667% 100.0000%; }
+  40.541% { background-position: 100.0000% 100.0000%; }
+  43.243%, 100% { background-position: 0.0000% 0.0000%; }
+}
+@keyframes m-tools-drift { to { transform: translateX(-800px); } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-cat-loop { animation: none !important; }
+  .hero-cat-loop, .about-cat-loop, .m-tools-track { animation: none !important; }
 }

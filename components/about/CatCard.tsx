@@ -31,8 +31,10 @@ export default function CatCard() {
         gif={gif}
         alt="Cat"
         playing={playing}
-        className="about-cat-img-wrap"
+        className="about-cat-img-wrap desktop-only"
       />
+      {/* On phones it loops by itself, like the hero cat */}
+      <div className="about-cat-loop mobile-only" role="img" aria-label="Cat" />
     </div>
   );
 }
