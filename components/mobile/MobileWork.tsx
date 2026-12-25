@@ -5,20 +5,22 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CORPORATE_COLORS, FOLDERS, WHIMSY_COLORS } from '@/components/CaseStudyFolders';
 import { ICONS, SkillIcon } from '@/components/SkillsCarousel';
+import { useSectionGlide } from '@/components/mobile/useSectionGlide';
 import { useIsMobile } from '@/lib/mobile';
 
 /* The phone version of "What I've Built": one screen stays pinned while the
    scroll position plays everything on it. Times are in steps of STEP_VH.
 
-   Folder rests -> its images pop up -> they drop as the next folder rises
+   Each folder rises with its images out; they slide in as it locks into place
    ... -> "Like what you see?" fades in as the tools bar rises -> page unlocks.
    The tools drift by themselves (m-tools-drift in globals.css) */
 const STEP_VH = 80;
-const FOLDER_STEP = 1.5;
+const FOLDER_STEP = 1.1;
 const LAST_REST = (FOLDERS.length - 1) * FOLDER_STEP;
-const TOOLS_RISE = LAST_REST + 0.8;
+const TOOLS_RISE = LAST_REST + 0.4;
 const TOOLS_IN = TOOLS_RISE + 0.6;
 const TOTAL = TOOLS_IN + 0.1;
+const LOCK = 0.05; // how close to its place (in screens) a folder is when its images slide in
 const DROP = 60; // px the folders sit low until the tools bar rises
 
 const linear = (p: number, from: number, to: number) => Math.min(1, Math.max(0, (p - from) / (to - from)));
@@ -43,6 +45,7 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
     root.toggleAttribute('data-home-snap', true);
     return () => root.removeAttribute('data-home-snap');
   }, [isMobile]);
+  useSectionGlide(isMobile, pinRef);
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -64,9 +67,10 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
       folders.forEach((folder, i) => {
         const rest = i * FOLDER_STEP;
         const rise = i === 0 ? 1 : eased(p, rest - 0.7, rest);
-        const pop = eased(p, rest + 0.05, rest + 0.5) - eased(p, rest + 0.8, rest + 1.2);
         folder.style.transform = `translateY(${(1 - rise) * screen}px)`;
-        folder.style.setProperty('--pop', pop.toFixed(4));
+        // The first folder rides up with the whole section, so it locks when the section does
+        const away = i === 0 ? Math.max(0, top) : (1 - rise) * screen;
+        folder.toggleAttribute('data-locked', away < screen * LOCK);
       });
 
       const ctaIn = eased(p, TOOLS_RISE, TOOLS_IN);
@@ -77,44 +81,14 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
       bar.style.transform = `translateY(${(1 - ctaIn) * 260}px)`;
     };
 
-    // Coming back up from the next section, stop on the finished scene instead of its
-    // start. The stop is let go once the page settles there, so the scene scrolls freely.
-    let settle = 0;
-    let touching = false;
-    const onSettled = () => {
-      const { top, bottom } = scene.getBoundingClientRect();
-      const past = window.innerHeight - bottom;
-      // A very hard flick can slip by the stop and rest inside the scene: bring it back
-      if (past < -2 && top <= 2) window.scrollBy({ top: -past, behavior: 'instant' });
-      if (past <= 2) scene.removeAttribute('data-hold-end');
-    };
-    const holdEnd = () => {
-      window.clearTimeout(settle);
-      const past = window.innerHeight - scene.getBoundingClientRect().bottom; // px beyond the end
-      if (past > window.innerHeight / 2) scene.toggleAttribute('data-hold-end', true);
-      else if (!touching && scene.hasAttribute('data-hold-end')) settle = window.setTimeout(onSettled, 150);
-    };
-    const onTouch = (e: TouchEvent) => {
-      touching = e.touches.length > 0;
-      holdEnd();
-    };
-
-    const onScroll = () => {
-      holdEnd();
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    holdEnd();
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(draw); };
     draw();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    const touches = ['touchstart', 'touchend', 'touchcancel'] as const;
-    touches.forEach(type => window.addEventListener(type, onTouch, { passive: true }));
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(settle);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      touches.forEach(type => window.removeEventListener(type, onTouch));
     };
   }, [isMobile]);
 
@@ -124,7 +98,6 @@ export default function MobileWork({ isWhimsy }: { isWhimsy: boolean }) {
       className="m-work mobile-only"
       style={{ height: `calc(100svh + ${TOTAL * STEP_VH}svh)` }}
     >
-      <div className="m-work-end" aria-hidden="true" />
       <div className="m-work-pin" ref={pinRef}>
         <h2 className="m-work-heading">What I’ve built</h2>
 
