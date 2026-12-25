@@ -3314,6 +3314,10 @@ body {
   .home-page .about-section-new,
   .home-page .clock-section { scroll-snap-align: start; scroll-snap-stop: always; }
   [data-home-snap] .footer { scroll-snap-align: end; scroll-snap-stop: always; }
+  /* Swiping back up lands on the finished scene (MobileWork sets data-hold-end) */
+  .m-work { position: relative; }
+  .m-work-end { position: absolute; bottom: 0; width: 1px; height: 1px; pointer-events: none; }
+  .m-work[data-hold-end] .m-work-end { scroll-snap-align: end; scroll-snap-stop: always; }
 
   /* ── Home: hero ── */
 
